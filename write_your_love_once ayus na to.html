@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>write_your_love_once (2).html</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+:root{--cream:#fbf7f1;--paper:#fffdfa;--pink:#efd9dc;--rose:#b97886;--wine:#642b3d;--ink:#30232a;--muted:#927f83;--line:#eadcdf;--sage:#a9b6a0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fbf7f1ed;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.logo{font:700 21px 'Playfair Display';color:var(--wine);letter-spacing:.2px}.logo span{color:var(--rose)}
+nav{display:flex;gap:25px}nav a{font-size:13px;color:var(--ink);text-decoration:none}nav a:hover{color:var(--rose)}
+.hero{padding:78px 8% 72px;background:linear-gradient(120deg,#f0dfe0 0%,#f8eee9 52%,#f8f4ed 100%);position:relative;overflow:hidden}
+.hero:after{content:"✿";position:absolute;right:10%;top:25px;font-size:180px;color:#fff8;transform:rotate(15deg);pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--wine);font-weight:700}.hero h1{font:500 clamp(43px,7vw,76px)/1.08 'Playfair Display';color:var(--wine);margin:19px 0 16px;max-width:700px}.hero h1 em{font-weight:500}.hero p{max-width:490px;color:#78676b;font-size:14px;line-height:1.8}.hero-actions{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}
+.btn{border:0;border-radius:30px;padding:12px 20px;background:var(--wine);color:white;font-weight:600;font-size:12px;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 7px 18px #642b3d25}.btn.secondary{background:transparent;border:1px solid var(--wine);color:var(--wine)}.btn.light{background:#f3e6e5;color:var(--wine)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+main{max-width:1180px;margin:auto;padding:48px 6% 110px}.section{margin-bottom:54px;scroll-margin-top:90px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.section-head h2{font:600 29px 'Playfair Display';margin:0;color:var(--wine)}.section-head p{margin:6px 0 0;color:var(--muted);font-size:12px}.link-btn{border:0;background:none;color:var(--wine);font-size:12px;font-weight:700}
+.mood-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}.mood{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px;text-align:left;color:var(--ink);transition:.2s}.mood:hover,.mood.active{background:var(--wine);color:white;transform:translateY(-3px)}.mood span{display:block;font-size:24px;margin-bottom:11px}.mood b{font-size:12px}.mood small{display:block;font-size:10px;margin-top:5px;opacity:.7}
+.searchbar{display:flex;gap:8px;background:white;border:1px solid var(--line);border-radius:30px;padding:6px;max-width:570px}.searchbar input{border:0;outline:0;padding:9px 13px;flex:1;min-width:0;background:transparent}.searchbar button{border:0;border-radius:25px;padding:10px 18px;background:var(--wine);color:white;font-size:12px}
+.song-grid,.letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:19px}.song-card{min-width:0}.cover{aspect-ratio:1;border-radius:13px;overflow:hidden;position:relative;background:var(--pink)}.cover img{width:100%;height:100%;object-fit:cover}.cover button{position:absolute;right:9px;bottom:9px;border:0;background:white;color:var(--wine);border-radius:50%;width:39px;height:39px;font-size:16px}.song-card strong{display:block;font-size:12px;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song-card small{color:var(--muted);font-size:11px}.status{font-size:12px;color:var(--muted);margin:12px 0}
+.letter-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 7px 24px #642b3d08}.letter-card .letter-to{font:italic 20px 'Playfair Display';color:var(--wine);margin:8px 0}.letter-card p{font:13px/1.7 'Playfair Display';color:#65545a;white-space:pre-wrap}.letter-song{display:flex;align-items:center;gap:10px;padding:10px;background:#f8f0ed;border-radius:10px;margin-top:13px}.letter-song img{width:48px;height:48px;object-fit:cover;border-radius:6px}.letter-song b{display:block;font-size:11px}.letter-song small{font-size:10px;color:var(--muted)}.letter-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;margin-top:13px}
+.empty{padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px;text-align:center;grid-column:1/-1}
+.overlay{position:fixed;inset:0;background:#21151dcc;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:25px 12px;overflow:auto}.overlay.show{display:flex}.modal{background:var(--cream);width:min(760px,100%);border-radius:20px;padding:25px;position:relative;margin:auto}.modal h2{font:600 29px 'Playfair Display';color:var(--wine);margin:0 0 5px}.modal-sub{color:var(--muted);font-size:12px;margin:0 0 22px}.close{position:absolute;right:17px;top:15px;border:0;background:#f1e4e4;color:var(--wine);width:34px;height:34px;border-radius:50%;font-size:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}.field label{font-size:11px;font-weight:700;color:#654b54}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;background:white;padding:12px;color:var(--ink);outline-color:var(--rose)}.field textarea{resize:vertical;min-height:115px;line-height:1.6}.hint{font-size:10px;color:var(--muted)}
+.song-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px;margin-top:12px;max-height:250px;overflow:auto}.pick-song{background:white;border:1px solid var(--line);border-radius:11px;padding:9px;text-align:left;color:var(--ink)}.pick-song.selected{border:2px solid var(--rose);background:#fff6f6}.pick-song img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px}.pick-song b{display:block;font-size:10px;margin-top:7px}.pick-song small{display:block;font-size:9px;color:var(--muted)}
+.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid var(--line);background:white;padding:15px;border-radius:12px;text-align:left;color:var(--ink)}.choice.active{border:2px solid var(--rose);background:#fff5f5}.choice b{font-size:12px;display:block}.choice small{font-size:10px;color:var(--muted)}
+.preview-paper{background:#fffaf5;border:1px solid #eadbd4;padding:22px;border-radius:13px;text-align:center;margin:15px 0}.preview-paper h3{font:italic 25px 'Playfair Display';color:var(--wine)}.preview-paper p{font:14px/1.7 'Playfair Display';white-space:pre-wrap;color:#65545a}
+footer{text-align:center;background:#f0e5e1;padding:38px 20px 105px;color:var(--muted);font-size:11px}footer h3{font:600 25px 'Playfair Display';color:var(--wine);margin:0 0 7px}
+.player{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#30232a;color:white;padding:10px 6%;display:flex;align-items:center;gap:13px;box-shadow:0 -5px 20px #0002}.player img{width:43px;height:43px;object-fit:cover;border-radius:6px}.player .track{flex:1;min-width:0}.player b{font-size:11px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player small{font-size:10px;color:#cbb9bf}.player audio{width:min(340px,42%);height:32px}
+.notice{background:#fff3dc;border:1px solid #eed9ae;color:#795b29;padding:11px 13px;border-radius:10px;font-size:11px;line-height:1.5;margin:14px 0}
+@media(max-width:650px){header{padding:0 5%;height:64px}.logo{font-size:16px}nav{gap:12px}nav a{font-size:10px}.hero{padding:58px 6%}.hero:after{right:-35px;font-size:130px}main{padding:35px 5% 100px}.section-head h2{font-size:24px}.form-grid{grid-template-columns:1fr}.modal{padding:22px 16px}.player{padding:9px 4%;gap:8px}.player img{width:36px;height:36px}.player audio{width:39%}.song-grid,.letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home" style="text-decoration:none">WRITE YOUR LOVE <span>ONCE ♡</span></a>
+  <nav><a href="#home">Home</a><a href="#discover">Discover</a><a href="#letters">Letters</a><a href="#search">Find a letter</a></nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="eyebrow">A LITTLE MUSIC FOR YOUR HEART</div>
+  <h1>Some feelings<br>sound like <em>songs.</em></h1>
+  <p>For the ones you miss, the ones you love, and the feelings you never had the courage to say. Leave a song. Write a letter. Maybe they'll find it someday.</p>
+  <div class="hero-actions"><button class="btn" onclick="openCreator()">Write a letter ♡</button><a class="btn secondary" href="#search" style="text-decoration:none;display:inline-flex;align-items:center">Find a letter for me</a></div>
+</section>
+
+<main>
+<section class="section" id="discover">
+  <div class="section-head"><div><h2>What does your heart feel?</h2><p>Choose a mood and discover a song for it.</p></div></div>
+  <div class="mood-grid">
+    <button class="mood" onclick="loadMood('yearning',this)"><span>🌙</span><b>Yearning</b><small>Missing from afar</small></button>
+    <button class="mood" onclick="loadMood('love songs',this)"><span>♡</span><b>In love</b><small>Butterflies everywhere</small></button>
+    <button class="mood" onclick="loadMood('unrequited love',this)"><span>🥀</span><b>Unrequited</b><small>Loving alone</small></button>
+    <button class="mood" onclick="loadMood('heartbreak',this)"><span>💔</span><b>Heartbreak</b><small>It still hurts</small></button>
+    <button class="mood" onclick="loadMood('situationship',this)"><span>🫠</span><b>Situationship</b><small>What are we?</small></button>
+    <button class="mood" onclick="loadMood('missing someone',this)"><span>☁️</span><b>Someone to miss</b><small>Wish you were here</small></button>
+    <button class="mood" onclick="loadMood('secret love',this)"><span>💌</span><b>Secret love</b><small>Unspoken feelings</small></button>
+    <button class="mood" onclick="loadMood('OPM love songs',this)"><span>🇵🇭</span><b>OPM feelings</b><small>Para sa Pinoy heart</small></button>
+  </div>
+  <div class="section-head" style="margin-top:38px"><div><h2 id="musicHeading">Songs for your heart</h2><p>Search songs from Filipino and international artists.</p></div></div>
+  <div class="searchbar"><input id="musicQuery" placeholder="Search song or artist..." onkeydown="if(event.key==='Enter')searchMusic()"><button onclick="searchMusic()">Search music</button></div>
+  <div class="status" id="musicStatus">Loading a little music for you…</div>
+  <div class="song-grid" id="musicGrid"></div>
+</section>
+
+<section class="section" id="search">
+  <div class="section-head"><div><h2>Someone might have written something for you.</h2><p>Search the recipient's name to find public letters dedicated to them.</p></div></div>
+  <div class="searchbar"><input id="recipientQuery" placeholder="Enter the name you're looking for…" onkeydown="if(event.key==='Enter')searchLetters()"><button onclick="searchLetters()">Find letters</button></div>
+  <div class="status" id="letterSearchStatus">Every letter is a little message waiting to be found. ♡</div>
+  <div class="letter-grid" id="searchResults"></div>
+</section>
+
+<section class="section" id="letters">
+  <div class="section-head"><div><h2>Letters You'll Never Send</h2><p>Public letters, songs, and feelings left here for someone.</p></div><button class="link-btn" onclick="renderPublicLetters()">Refresh ↻</button></div>
+  <div class="letter-grid" id="publicLetters"></div>
+</section>
+</main>
+
+<footer><h3>WRITE YOUR LOVE ONCE ♡</h3><p>Some feelings are better heard than spoken.</p><p style="margin-top:12px">Made for the hopeless romantics.</p></footer>
+
+<div class="player"><img id="playerCover" src="https://placehold.co/100x100/efd9dc/642b3d?text=%E2%99%A1" alt=""><div class="track"><b id="playerTitle">Choose a song</b><small id="playerArtist">Your music awaits ♡</small></div><audio id="audio" controls preload="metadata"></audio></div>
+
+<div class="overlay" id="creator">
+<div class="modal">
+<button class="close" onclick="closeCreator()">×</button>
+<h2>Write a letter ♡</h2><p class="modal-sub">Some things are easier to say through a song.</p>
+<div class="form-grid">
+  <div class="field"><label>WHO IS THIS LETTER FOR?</label><input id="recipientName" maxlength="60" placeholder="Their name or nickname"></div>
+  <div class="field"><label>YOUR NAME (OPTIONAL)</label><input id="senderName" maxlength="50" placeholder="Anonymous admirer"></div>
+</div>
+<div class="field"><label>FIND A SONG FOR THEM</label><div class="searchbar" style="max-width:none"><input id="songQuery" placeholder="Search song or artist…" onkeydown="if(event.key==='Enter')searchCreatorSongs()"><button onclick="searchCreatorSongs()">Search</button></div><div class="hint">Choose a song to attach its album artwork to your letter.</div><div class="song-results" id="creatorSongResults"></div><div class="hint" id="selectedSongText">No song selected yet.</div><button type="button" class="btn light" id="previewSelectedSong" onclick="previewSelectedSong()" disabled style="margin-top:8px">▶ Preview selected song</button></div>
+<div class="field"><label>YOUR MESSAGE</label><textarea id="letterMessage" placeholder="Write what you wish you could tell them…"></textarea><div class="hint">Please keep messages kind and respectful.</div></div>
+<div class="field" style="margin-top:17px"><label>LETTER VISIBILITY</label><div class="hint">All letters published here are public and searchable by recipient name. Do not include private contact details or sensitive information.</div></div>
+<div class="notice">Prototype notice: letters are currently saved in this browser only. To make them visible to everyone on different devices, connect a shared database such as Firebase before launching publicly.</div>
+<div class="hero-actions"><button class="btn" onclick="previewLetter()">Preview letter</button><button class="btn secondary" onclick="publishLetter()">Publish letter ♡</button></div>
+<div id="publishStatus" class="status" aria-live="polite"></div>
+</div></div>
+
+<div class="overlay" id="previewModal"><div class="modal" style="max-width:560px"><button class="close" onclick="closePreview()">×</button><h2>Your letter preview</h2><p class="modal-sub">A little piece of your heart, just the way you designed it.</p><div class="preview-paper" id="previewContent"></div><div class="hero-actions"><button class="btn" onclick="closePreview()">Back to editing</button><button class="btn secondary" onclick="publishLetter()">Publish this letter ♡</button></div></div></div>
+
+<script>
+const API='https://itunes.apple.com/search';
+let selectedSong=null,musicSongs=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function getLetters(){try{return JSON.parse(localStorage.getItem('wylo_letters')||'[]')}catch(e){return []}}
+function saveLetters(a){localStorage.setItem('wylo_letters',JSON.stringify(a))}
+function artwork(song,size='300x300'){return (song?.artworkUrl100||'https://placehold.co/300x300/efd9dc/642b3d?text=Music').replace('100x100',size)}
+async function fetchSongs(term,limit=20){
+  const params=new URLSearchParams({term,entity:'song',media:'music',limit:String(limit),country:'PH'});
+  try{
+    const r=await fetch(API+'?'+params.toString());
+    if(r.ok){
+      const d=await r.json();
+      const songs=(d.results||[]).filter(x=>x.trackName&&x.artistName);
+      if(songs.length)return songs;
+    }
+  }catch(e){}
+
+  return new Promise((resolve,reject)=>{
+    const callback='itunesCallback'+Date.now();
+    const script=document.createElement('script');
+    const timeout=setTimeout(()=>finish([],'Music catalog timed out'),8000);
+    window[callback]=data=>{
+      clearTimeout(timeout);
+      const songs=((data&&data.results)||[]).filter(x=>x.trackName&&x.artistName);
+      finish(songs);
+    };
+    function finish(songs,error){
+      clearTimeout(timeout);
+      script.remove();
+      delete window[callback];
+      if(error&&(!songs||!songs.length))reject(new Error(error));
+      else resolve(songs||[]);
+    }
+    script.onerror=()=>finish([],'Music catalog could not be reached');
+    const fallback=new URLSearchParams({term,entity:'song',media:'music',limit:String(limit),country:'PH',callback});
+    script.src=API+'?'+fallback.toString();
+    document.head.appendChild(script);
+  });
+}
+function renderMusic(songs){musicSongs=songs;$('musicGrid').innerHTML=songs.length?songs.map((s,i)=>`<div class="song-card"><div class="cover"><img src="${esc(artwork(s))}" alt=""><button onclick="playMusic(${i})">▶</button></div><strong>${esc(s.trackName)}</strong><small>${esc(s.artistName)}</small></div>`).join(''):'<div class="empty">No songs found. Try another search ♡</div>'}
+async function loadMood(term,btn){document.querySelectorAll('.mood').forEach(x=>x.classList.remove('active'));btn.classList.add('active');$('musicHeading').textContent=term+' songs';$('musicStatus').textContent='Finding songs…';try{renderMusic(await fetchSongs(term));$('musicStatus').textContent='Music discovered for your mood ♡'}catch(e){$('musicStatus').textContent='Could not load songs. Check your internet connection.'}}
+async function searchMusic(){let q=$('musicQuery').value.trim();if(!q){$('musicStatus').textContent='Type a song title or artist first.';return}$('musicStatus').textContent='Searching songs…';try{const songs=await fetchSongs(q);renderMusic(songs);$('musicStatus').textContent=songs.length?'Search results for '+q+' ♡':'No songs found. Try another title or artist.'}catch(e){$('musicStatus').textContent='Could not connect to the music catalog. Check your internet connection and try again.'}}
+function playSong(song){
+  if(!song)return;
+  if(!song.previewUrl){
+    alert('A preview is not available for this track.');
+    if(song.trackViewUrl)window.open(song.trackViewUrl,'_blank','noopener');
+    return;
+  }
+  $('playerCover').src=artwork(song,'100x100');
+  $('playerTitle').textContent=song.trackName;
+  $('playerArtist').textContent='Loading preview…';
+  const audio=$('audio');
+  audio.src=song.previewUrl;
+  audio.load();
+  audio.play().then(()=>{
+    $('playerArtist').textContent=song.artistName;
+  }).catch(()=>{
+    $('playerArtist').textContent=song.artistName+' — tap play';
+  });
+}
+function playMusic(i){playSong(musicSongs[i])}
+function openCreator(){$('creator').classList.add('show');$('publishStatus').textContent=''}
+function closeCreator(){$('creator').classList.remove('show')}
+function closePreview(){$('previewModal').classList.remove('show')}
+async function searchCreatorSongs(){let q=$('songQuery').value.trim();if(!q){$('creatorSongResults').innerHTML='<div class="hint">Enter a song title or artist to search.</div>';return;}$('creatorSongResults').innerHTML='<div class="hint">Searching songs…</div>';try{let songs=await fetchSongs(q,18);$('creatorSongResults').innerHTML=songs.length?songs.map((s,i)=>`<button class="pick-song ${selectedSong?.trackId===s.trackId?'selected':''}" onclick="chooseSong(${i})"><img src="${esc(artwork(s))}" alt=""><b>${esc(s.trackName)}</b><small>${esc(s.artistName)}</small></button>`).join(''):'<div class="hint">No songs found.</div>';window.creatorSongs=songs}catch(e){$('creatorSongResults').innerHTML='<div class="hint">Could not search music. Try again.</div>'}}
+function chooseSong(i){
+  selectedSong=window.creatorSongs[i];
+  $('selectedSongText').textContent='Selected: '+selectedSong.trackName+' — '+selectedSong.artistName;
+  $('previewSelectedSong').disabled=false;
+  document.querySelectorAll('.pick-song').forEach((button,index)=>{
+    button.classList.toggle('selected',index===i);
+  });
+}
+function previewSelectedSong(){if(!selectedSong)return;playSong(selectedSong)}
+function formData(){return{recipient:$('recipientName').value.trim(),sender:$('senderName').value.trim()||'Someone who cares',message:$('letterMessage').value.trim(),song:selectedSong}}
+function previewLetter(){let d=formData();if(!d.recipient||!d.message||!d.song){alert('Please enter the recipient name, write your message, and choose a song first.');return}
+$('previewContent').innerHTML=`<h3>Dear ${esc(d.recipient)},</h3><p>${esc(d.message)}</p><div class="letter-song" style="text-align:left"><img src="${esc(artwork(d.song))}" alt=""><div><b>${esc(d.song.trackName)}</b><small>${esc(d.song.artistName)}</small></div></div><div style="margin-top:18px;font:italic 13px 'Playfair Display';color:var(--rose)">From ${esc(d.sender)} ♡</div>`;
+$('previewModal').classList.add('show')}
+function publishLetter(){let d=formData();if(!d.recipient||!d.message||!d.song){alert('Please enter the recipient name, write your message, and choose a song first.');return}
+if(d.message.length<5){alert('Please write a little more in your letter.');return}
+let letters=getLetters();let item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),recipient:d.recipient,sender:d.sender,message:d.message,song:{trackId:d.song.trackId,title:d.song.trackName,artist:d.song.artistName,artwork:artwork(d.song),previewUrl:d.song.previewUrl||'',trackViewUrl:d.song.trackViewUrl||''},date:new Date().toISOString()};
+letters.unshift(item);try{saveLetters(letters)}catch(e){alert('Could not save this letter. Your browser storage may be full.');return}
+$('publishStatus').textContent='Your letter has been published in this browser. ♡';closePreview();renderPublicLetters();$('recipientQuery').value=d.recipient;searchLetters();setTimeout(()=>{closeCreator();document.getElementById('letters').scrollIntoView({behavior:'smooth'})},700)}
+function letterCard(l){return `<article class="letter-card"><div class="hint">A LETTER FOR</div><div class="letter-to">Dear ${esc(l.recipient)},</div><p>${esc(l.message)}</p><div class="letter-song"><img src="${esc(l.song.artwork)}" alt=""><div style="flex:1;min-width:0"><b>${esc(l.song.title)}</b><small>${esc(l.song.artist)}</small></div>${l.song.previewUrl?`<button class="link-btn" aria-label="Play ${esc(l.song.title)}" onclick="playSavedSong('${esc(l.id)}')">▶</button>`:''}</div><div class="letter-meta"><span>From: ${esc(l.sender)}</span><span>${new Date(l.date).toLocaleDateString()}</span></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="link-btn" style="color:#9a4d5d" onclick="deleteLetter('${esc(l.id)}')">Delete letter</button></div></article>`}
+function renderPublicLetters(){let a=getLetters();$('publicLetters').innerHTML=a.length?a.slice(0,12).map(letterCard).join(''):'<div class="empty">No public letters yet. Be the first to leave a song and a message. ♡</div>'}
+function searchLetters(){let q=$('recipientQuery').value.trim().toLowerCase();if(!q){$('letterSearchStatus').textContent='Enter a recipient name to search.';$('searchResults').innerHTML='';return}let matches=getLetters().filter(l=>l.recipient.toLowerCase().includes(q));$('letterSearchStatus').textContent=matches.length?`${matches.length} letter${matches.length===1?'':'s'} found for "${$('recipientQuery').value.trim()}".`:`No letters found for "${$('recipientQuery').value.trim()}".`; $('searchResults').innerHTML=matches.length?matches.map(letterCard).join(''):'<div class="empty">No letters for this name yet. Maybe someone will write one someday. ♡</div>'}
+function deleteLetter(id){
+  const letters=getLetters();
+  const letter=letters.find(l=>l.id===id);
+  if(!letter)return;
+  if(!confirm('Delete this letter for '+letter.recipient+'? This cannot be undone.'))return;
+  try{
+    saveLetters(letters.filter(l=>l.id!==id));
+  }catch(e){
+    alert('Could not delete this letter. Your browser storage is unavailable.');
+    return;
+  }
+  renderPublicLetters();
+  searchLetters();
+}
+function playSavedSong(id){
+  let l=getLetters().find(x=>x.id===id);
+  if(!l)return;
+  if(!l.song.previewUrl){
+    alert('A preview is not available for this song.');
+    if(l.song.trackViewUrl)window.open(l.song.trackViewUrl,'_blank','noopener');
+    return;
+  }
+  $('playerCover').src=l.song.artwork;
+  $('playerTitle').textContent=l.song.title;
+  $('playerArtist').textContent='Loading preview…';
+  const audio=$('audio');
+  audio.src=l.song.previewUrl;
+  audio.load();
+  audio.play().then(()=>{
+    $('playerArtist').textContent=l.song.artist;
+  }).catch(()=>{
+    $('playerArtist').textContent=l.song.artist+' — tap play';
+  });
+}
+$('creator').addEventListener('click',e=>{if(e.target===$('creator'))closeCreator()});$('previewModal').addEventListener('click',e=>{if(e.target===$('previewModal'))closePreview()});
+$('audio').addEventListener('error',()=>{
+  if($('audio').currentSrc)$('playerArtist').textContent='Preview unavailable — try another song';
+});
+(async()=>{try{let s=await fetchSongs('OPM love songs');renderMusic(s);$('musicStatus').textContent='A little collection of songs to start with ♡'}catch(e){$('musicStatus').textContent='Connect to the internet to discover songs.'}})();
+</script>
+</body>
+</html>
